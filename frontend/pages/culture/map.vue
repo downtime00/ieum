@@ -85,6 +85,7 @@ let map: any = null;
 let searchMarker: any = null;
 let searchInfoWindow: any = null;
 const markers: any[] = [];
+const openInfoWindows: any[] = [];
 let allItems: {
   id: number;
   title: string;
@@ -157,9 +158,10 @@ const selectRegion = (r: {
   searchMarker = new naverMaps.Marker({ position: latlng, map });
   if (searchInfoWindow) searchInfoWindow.close();
   searchInfoWindow = new naverMaps.InfoWindow({
-    content: `<div style="padding:8px 12px;font-size:15px;max-width:220px;word-break:keep-all"><b>${esc(r.name)}</b><br/><span style="color:#64748b;font-size:13px">${esc(r.address)}</span></div>`,
+    content: `<div style="position:relative;padding:8px 12px;font-size:15px;max-width:220px;word-break:keep-all"><span data-iw-close style="position:absolute;top:4px;right:6px;cursor:pointer;color:#94a3b8;font-size:14px;line-height:1">✕</span><b>${esc(r.name)}</b><br/><span style="color:#64748b;font-size:13px">${esc(r.address)}</span></div>`,
   });
   searchInfoWindow.open(map, searchMarker);
+  openInfoWindows.push(searchInfoWindow);
 };
 
 // 현재 지도 영역 안의 항목만 마커로 표시
@@ -201,7 +203,8 @@ const renderMarkers = () => {
     markers.push(marker);
     naverMaps.Event.addListener(marker, "click", () => {
       infoWindow.setContent(
-        `<div style="width:240px;padding:4px;word-break:keep-all;line-height:1.5">
+        `<div style="position:relative;width:240px;padding:4px 10px 4px 4px;word-break:keep-all;line-height:1.5">
+<span data-iw-close style="position:absolute;top:2px;right:4px;cursor:pointer;color:#94a3b8;font-size:14px;line-height:1">✕</span>
 ${item.categoryCd ? `<span style="display:inline-block;background:${markerColor(item.categoryCd)};color:#fff;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-bottom:4px">${esc(item.categoryCd)}</span><br/>` : ""}
 <b style="font-size:17px">${esc(item.title)}</b><br/>
 ${item.location ? ` ${esc(item.location)}<br/>` : ""}
@@ -211,6 +214,7 @@ ${item.eventDate ? ` ${new Date(item.eventDate).toLocaleDateString("ko-KR")}<br/
       );
       infoWindow.setPosition(new naverMaps.LatLng(lat, lng));
       infoWindow.open(map);
+      openInfoWindows.push(infoWindow);
     });
   }
 };
@@ -241,9 +245,20 @@ onMounted(async () => {
 
   window.naver.maps.Event.addListener(map, "idle", renderMarkers);
   renderMarkers();
+
+  // 정보창 안의 ✕ 클릭 시 닫기
+  document.addEventListener("click", onInfoCloseClick);
 });
 
+const onInfoCloseClick = (e: MouseEvent) => {
+  const el = (e.target as HTMLElement | null)?.closest?.("[data-iw-close]");
+  if (!el) return;
+  openInfoWindows.forEach((w) => w?.close?.());
+  openInfoWindows.length = 0;
+};
+
 onBeforeUnmount(() => {
+  document.removeEventListener("click", onInfoCloseClick);
   markers.forEach((m) => m.setMap(null));
   if (searchMarker) searchMarker.setMap(null);
   if (searchInfoWindow) searchInfoWindow.close();
