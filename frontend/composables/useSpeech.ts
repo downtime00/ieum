@@ -78,8 +78,12 @@ export const useSpeech = () => {
   const speak = (text: string) => {
     if (!enabled.value || !import.meta.client) return
     window.speechSynthesis?.cancel()
-    // AI 음성 우선, 실패(네트워크/미배포) 시 기존 음성으로 폴백
-    speakServer(apiBase, text).catch(() => speakLocal(text))
+    // AI 음성 우선, 실패(네트워크/미배포/404) 시 기존 음성으로 폴백
+    speakServer(apiBase, text)
+      .then((ok) => {
+        if (!ok) speakLocal(text)
+      })
+      .catch(() => speakLocal(text))
   }
 
   const toggle = () => {
