@@ -157,8 +157,14 @@ const selectRegion = (r: {
   if (searchMarker) searchMarker.setMap(null);
   searchMarker = new naverMaps.Marker({ position: latlng, map });
   if (searchInfoWindow) searchInfoWindow.close();
+  const IW_OPTS = {
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    disableShadow: true,
+  };
   searchInfoWindow = new naverMaps.InfoWindow({
-    content: `<div style="position:relative;padding:8px 12px;font-size:15px;max-width:220px;word-break:keep-all"><span data-iw-close style="position:absolute;top:4px;right:6px;cursor:pointer;color:#94a3b8;font-size:14px;line-height:1">✕</span><b>${esc(r.name)}</b><br/><span style="color:#64748b;font-size:13px">${esc(r.address)}</span></div>`,
+    ...IW_OPTS,
+    content: `<div style="position:relative;padding:10px 14px;font-size:15px;max-width:220px;word-break:keep-all;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)"><span data-iw-close style="position:absolute;top:6px;right:8px;cursor:pointer;color:#94a3b8;font-size:14px;line-height:1">✕</span><b>${esc(r.name)}</b><br/><span style="color:#64748b;font-size:13px">${esc(r.address)}</span></div>`,
   });
   searchInfoWindow.open(map, searchMarker);
   openInfoWindows.push(searchInfoWindow);
@@ -182,7 +188,11 @@ const renderMarkers = () => {
   });
   visibleCount.value = inView.length;
 
-  const infoWindow = new naverMaps.InfoWindow({});
+  const infoWindow = new naverMaps.InfoWindow({
+    backgroundColor: "transparent",
+    borderWidth: 0,
+    disableShadow: true,
+  });
   const PW = 34;
   const PH = 44;
   for (const item of inView) {
@@ -203,8 +213,8 @@ const renderMarkers = () => {
     markers.push(marker);
     naverMaps.Event.addListener(marker, "click", () => {
       infoWindow.setContent(
-        `<div style="position:relative;width:240px;padding:4px 10px 4px 4px;word-break:keep-all;line-height:1.5">
-<span data-iw-close style="position:absolute;top:2px;right:4px;cursor:pointer;color:#94a3b8;font-size:14px;line-height:1">✕</span>
+        `<div style="position:relative;width:240px;padding:10px 12px 10px 12px;margin-top:6px;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);word-break:keep-all;line-height:1.5">
+<span data-iw-close style="position:absolute;top:6px;right:8px;cursor:pointer;color:#94a3b8;font-size:14px;line-height:1">✕</span>
 ${item.categoryCd ? `<span style="display:inline-block;background:${markerColor(item.categoryCd)};color:#fff;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-bottom:4px">${esc(item.categoryCd)}</span><br/>` : ""}
 <b style="font-size:17px">${esc(item.title)}</b><br/>
 ${item.location ? ` ${esc(item.location)}<br/>` : ""}
