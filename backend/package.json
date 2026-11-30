@@ -38,6 +38,7 @@
     "class-validator": "^0.14.1",
     "fast-xml-parser": "^5.12.1",
     "ioredis": "^5.4.1",
+    "msedge-tts": "^2.1.1",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pg": "^8.13.1",
