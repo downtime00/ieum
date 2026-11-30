@@ -91,8 +91,25 @@ let allItems: {
   latitude?: number | null;
   longitude?: number | null;
   location?: string;
+  categoryCd?: string;
   eventDate?: string;
 }[] = [];
+
+// 카테고리별 마커 색상
+const CATEGORY_COLORS: Record<string, string> = {
+  "음악/콘서트": "#e11d48",
+  "뮤지컬/오페라": "#c026d3",
+  "무용/발레": "#db2777",
+  "연극": "#7c3aed",
+  "전시": "#d97706",
+  "교육/체험": "#0284c7",
+  "국악": "#ea580c",
+  "아동/가족": "#65a30d",
+  "행사/축제": "#dc2626",
+  "기타": "#64748b",
+};
+const markerColor = (cat?: string) =>
+  (cat && CATEGORY_COLORS[cat]) || CATEGORY_COLORS["기타"];
 declare global {
   interface Window {
     naver: any;
@@ -164,22 +181,28 @@ const renderMarkers = () => {
   visibleCount.value = inView.length;
 
   const infoWindow = new naverMaps.InfoWindow({});
-  const size = 18;
+  const PW = 34;
+  const PH = 44;
   for (const item of inView) {
     const lat = Number(item.latitude);
     const lng = Number(item.longitude);
+    const color = markerColor(item.categoryCd);
     const marker = new naverMaps.Marker({
       map,
       position: new naverMaps.LatLng(lat, lng),
       icon: {
-        content: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:#f59e0b;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);box-sizing:border-box"></div>`,
-        anchor: new naverMaps.Point(size / 2, size / 2),
+        content: `<div style="position:relative;width:${PW}px;height:${PH}px">
+<div style="position:absolute;left:2px;top:0;width:30px;height:30px;background:${color};border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.35);box-sizing:border-box"></div>
+<div style="position:absolute;left:13px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff"></div>
+</div>`,
+        anchor: new naverMaps.Point(PW / 2, 38),
       },
     });
     markers.push(marker);
     naverMaps.Event.addListener(marker, "click", () => {
       infoWindow.setContent(
         `<div style="width:240px;padding:4px;word-break:keep-all;line-height:1.5">
+${item.categoryCd ? `<span style="display:inline-block;background:${markerColor(item.categoryCd)};color:#fff;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-bottom:4px">${esc(item.categoryCd)}</span><br/>` : ""}
 <b style="font-size:17px">${esc(item.title)}</b><br/>
 ${item.location ? ` ${esc(item.location)}<br/>` : ""}
 ${item.eventDate ? ` ${new Date(item.eventDate).toLocaleDateString("ko-KR")}<br/>` : ""}
