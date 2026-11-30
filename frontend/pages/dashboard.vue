@@ -231,7 +231,6 @@
                 : 'bg-white/15 hover:bg-white/25'
             "
           >
-            <span class="absolute -bottom-3 -right-2 text-5xl opacity-25 select-none pointer-events-none">🔔</span>
             <span class="relative block pr-5">
               <span class="block text-xs font-semibold text-white line-clamp-2">{{
                 n.title
@@ -260,7 +259,6 @@
             'ring-2 ring-red-400': medStatus(m) === 'missed',
           }"
         >
-          <span class="absolute -bottom-3 -right-2 text-5xl opacity-25 select-none pointer-events-none">💊</span>
           <span
             v-if="medStatus(m)"
             class="absolute top-2 right-2 text-[10px] font-bold px-1.5 py-0.5 rounded-full"
@@ -288,7 +286,6 @@
           :to="`/board?post=${p.id}`"
           class="relative overflow-hidden bg-amber-600/90 hover:bg-amber-500 rounded-xl p-3 flex flex-col justify-between min-h-[72px] transition"
         >
-          <span class="absolute -bottom-3 -right-2 text-5xl opacity-25 select-none pointer-events-none">💬</span>
           <span class="relative">
             <span class="block text-xs font-semibold text-white line-clamp-2">{{
               p.title
@@ -306,7 +303,6 @@
           :to="`/culture/${c.id}`"
           class="relative overflow-hidden bg-sky-600/90 hover:bg-sky-500 rounded-xl p-3 flex flex-col justify-between min-h-[72px] transition"
         >
-          <span class="absolute -bottom-3 -right-2 text-5xl opacity-25 select-none pointer-events-none">🎭</span>
           <span class="relative">
             <span class="block text-xs font-semibold text-white line-clamp-2">{{
               c.title
@@ -323,7 +319,6 @@
           to="/medications"
           class="relative overflow-hidden bg-emerald-700 hover:bg-emerald-600 rounded-xl p-3 flex flex-col justify-between min-h-[72px] transition"
         >
-          <span class="absolute -bottom-3 -right-2 text-5xl opacity-25 select-none pointer-events-none">💊</span>
           <span class="relative">
             <span class="block text-xs font-semibold text-white">{{
               $t("dashboard.tileMedManage")
