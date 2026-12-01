@@ -1,7 +1,8 @@
 <template>
   <div class="min-h-screen bg-stone-50">
-    <div class="container mx-auto px-4 py-6 max-w-3xl">
-      <h1 class="text-xl sm:text-2xl font-bold text-slate-800 mb-4">
+    <div class="container mx-auto px-4 py-6">
+      <div class="ieum-panel rounded-3xl p-4 sm:p-6">
+      <h1 class="text-2xl font-bold text-white mb-4">
         {{ $t("culture.mapTitle") }}
       </h1>
 
@@ -69,6 +70,7 @@
         </p>
       </div>
       <p v-if="mapError" class="text-sm text-amber-600 mt-3">{{ mapError }}</p>
+      </div>
     </div>
   </div>
 </template>
