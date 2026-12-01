@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
 import { HearingImpairedSupportService } from '../services/hearing-impaired-support.service';
 
 /**
@@ -9,7 +9,7 @@ export class TtsController {
   constructor(private readonly supportService: HearingImpairedSupportService) {}
 
   @Get()
-  async convertTextToSpeech(@Body('text') text: string): Promise<{ status: string }> {
+  async convertTextToSpeech(@Query('text') text: string): Promise<{ status: string }> {
     return await this.supportService.streamCaptions(text);
   }
 
