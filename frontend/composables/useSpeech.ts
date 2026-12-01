@@ -7,6 +7,8 @@ let voice: SpeechSynthesisVoice | null = null
 let listenerAdded = false
 let audioEl: HTMLAudioElement | null = null
 let audioUrl: string | null = null
+let speakSeq = 0
+let serverAbort: AbortController | null = null
 
 const pickKoreanVoice = () => {
   if (!import.meta.client || !window.speechSynthesis) return
@@ -23,6 +25,7 @@ const stopAudio = () => {
   if (audioEl) {
     audioEl.pause()
     audioEl.currentTime = 0
+    audioEl = null
   }
   if (audioUrl) {
     URL.revokeObjectURL(audioUrl)
@@ -31,13 +34,22 @@ const stopAudio = () => {
 }
 
 // 서버 AI 음성(Microsoft Neural) → 실패 시 브라우저 speechSynthesis 폴백
-const speakServer = async (apiBase: string, text: string): Promise<boolean> => {
+const speakServer = async (
+  apiBase: string,
+  text: string,
+  seq: number,
+): Promise<boolean> => {
+  serverAbort?.abort()
+  const ctrl = new AbortController();
+  serverAbort = ctrl;
   const res = await fetch(
     `${apiBase}/voice/speak?text=${encodeURIComponent(text)}`,
+    { signal: ctrl.signal },
   )
   if (!res.ok) return false
   const blob = await res.blob()
   if (!blob.size) return false
+  if (seq !== speakSeq) return false // 더 최신 요청이 있으면 폐기
   stopAudio()
   audioUrl = URL.createObjectURL(blob)
   audioEl = new Audio(audioUrl)
@@ -78,18 +90,24 @@ export const useSpeech = () => {
   const speak = (text: string) => {
     if (!enabled.value || !import.meta.client) return
     window.speechSynthesis?.cancel()
-    // AI 음성 우선, 실패(네트워크/미배포/404) 시 기존 음성으로 폴백
-    speakServer(apiBase, text)
+    const seq = ++speakSeq
+    // AI 음성 우선, 실패(네트워크/미배포/404) 시 기존 음성으로 폴백.
+    // 오래된 요청은 결과를 버려 연속 안내 시 최신 것만 재생
+    speakServer(apiBase, text, seq)
       .then((ok) => {
-        if (!ok) speakLocal(text)
+        if (seq === speakSeq && !ok) speakLocal(text)
       })
-      .catch(() => speakLocal(text))
+      .catch(() => {
+        if (seq === speakSeq) speakLocal(text)
+      })
   }
 
   const toggle = () => {
     enabled.value = !enabled.value
     localStorage.setItem(STORAGE_KEY, String(enabled.value))
     if (!enabled.value) {
+      speakSeq++
+      serverAbort?.abort()
       if (import.meta.client) {
         window.speechSynthesis?.cancel()
         stopAudio()
