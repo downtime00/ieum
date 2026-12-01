@@ -1,8 +1,8 @@
-import { Controller, Get, Post, Delete, Body, Param, Query, ParseIntPipe, Header } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Body, Param, Query, ParseIntPipe, Header, DefaultValuePipe } from '@nestjs/common';
 import { BoardService } from '../services/board.service';
 import { ZodValidationPipe } from '../../common/validation/zod.validation.pipe';
-import { createPostSchema, createCommentSchema, createFamilySchema, joinFamilySchema } from '../dto/board.dto';
-import type { CreatePostDto, CreateCommentDto, CreateBoardFamilyDto, JoinFamilyDto } from '../dto/board.dto';
+import { createPostSchema, createCommentSchema, createFamilySchema, joinFamilySchema, createPollSchema, votePollSchema } from '../dto/board.dto';
+import type { CreatePostDto, CreateCommentDto, CreateBoardFamilyDto, JoinFamilyDto, CreatePollDto, VotePollDto } from '../dto/board.dto';
 
 @Controller('board')
 export class BoardController {
@@ -94,6 +94,17 @@ export class BoardController {
     return this.boardService.listPosts(familyId, userId);
   }
 
+  /** 내가 속한 모든 가족/그룹의 게시글 통합 조회 (페이지네이션) */
+  @Get('posts/all')
+  @Header('Cache-Control', 'no-store')
+  allPosts(
+    @Query('userId', ParseIntPipe) userId: number,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit: number,
+  ) {
+    return this.boardService.allPosts(userId, Math.max(1, page), Math.min(Math.max(1, limit), 50));
+  }
+
   @Post('posts')
   createPost(@Body(new ZodValidationPipe(createPostSchema)) data: CreatePostDto) {
     return this.boardService.createPost(data);
@@ -119,5 +130,36 @@ export class BoardController {
   @Delete('comments/:id')
   deleteComment(@Param('id', ParseIntPipe) id: number, @Query('userId', ParseIntPipe) userId: number) {
     return this.boardService.deleteComment(id, userId);
+  }
+
+  /** 가족 투표 목록 */
+  @Get('polls')
+  @Header('Cache-Control', 'no-store')
+  listPolls(
+    @Query('familyId', ParseIntPipe) familyId: number,
+    @Query('userId', ParseIntPipe) userId: number,
+  ) {
+    return this.boardService.listPolls(familyId, userId);
+  }
+
+  /** 투표 생성 */
+  @Post('polls')
+  createPoll(@Body(new ZodValidationPipe(createPollSchema)) data: CreatePollDto) {
+    return this.boardService.createPoll(data);
+  }
+
+  /** 투표 참여/변경 (1인 1표) */
+  @Post('polls/:id/vote')
+  votePoll(
+    @Param('id', ParseIntPipe) id: number,
+    @Body(new ZodValidationPipe(votePollSchema)) data: VotePollDto,
+  ) {
+    return this.boardService.votePoll(id, data);
+  }
+
+  /** 투표 삭제 (작성자 또는 가족장) */
+  @Delete('polls/:id')
+  deletePoll(@Param('id', ParseIntPipe) id: number, @Query('userId', ParseIntPipe) userId: number) {
+    return this.boardService.deletePoll(id, userId);
   }
 }
