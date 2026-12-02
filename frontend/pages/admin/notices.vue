@@ -45,7 +45,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-bold text-slate-900">{{ n.title }}</h2>
+                <h2 class="font-bold text-slate-900 leading-snug break-words">{{ n.title }}</h2>
                 <span
                   v-if="n.isPinned"
                   class="text-xs font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full"

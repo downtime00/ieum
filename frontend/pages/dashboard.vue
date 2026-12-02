@@ -52,7 +52,7 @@
                 @click="openNotice(n)"
                 class="text-left w-full group"
               >
-                <span class="font-semibold text-slate-800 group-hover:text-blue-700 transition">
+                <span class="block font-semibold text-slate-800 group-hover:text-blue-700 transition leading-snug break-words">
                   <span v-if="n.isPinned" class="text-amber-500 mr-1">📌</span>{{ n.title }}
                 </span>
                 <span class="block text-slate-500 text-xs mt-0.5 line-clamp-2 whitespace-pre-line">
@@ -506,9 +506,9 @@
     >
       <div class="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[80vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <span v-if="activeNotice.isPinned" class="text-xl">📌</span>
-            {{ activeNotice.title }}
+          <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-2 leading-snug break-words min-w-0">
+            <span v-if="activeNotice.isPinned" class="text-xl shrink-0">📌</span>
+            <span class="min-w-0">{{ activeNotice.title }}</span>
           </h3>
           <button
             @click="activeNotice = null"
