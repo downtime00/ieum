@@ -113,26 +113,56 @@ useHead({
   },
 });
 
-// 음성 안내: 탭/키보드 포커스가 이동할 때 해당 요소의 이름을 읽어줌 (스크린리더처럼 동작)
+// 음성 안내: 포커스/탭한 요소의 이름을 읽어줌 (스크린리더처럼 동작)
 const { enabled: voiceOn, speak: speakText } = useSpeech();
 
+const labelOf = (el: HTMLElement): string =>
+  el.getAttribute("aria-label") ||
+  el.getAttribute("placeholder") ||
+  (el.innerText || "").trim().replace(/\s+/g, " ").slice(0, 160) ||
+  el.getAttribute("title") ||
+  "";
+
+// 직전 안내 요소/시각 — 클릭 안내가 포커스 안내와 중복되지 않게 함
+let lastAnnounced: { el: HTMLElement; t: number } | null = null;
+
+const announceEl = (el: HTMLElement | null) => {
+  if (!voiceOn.value || !import.meta.client || !el) return;
+  if (el === document.body || el === document.documentElement) return;
+  const label = labelOf(el);
+  if (!label) return;
+  lastAnnounced = { el, t: Date.now() };
+  speakText(label);
+};
+
 const announceFocus = (e: FocusEvent) => {
+  announceEl(e.target as HTMLElement | null);
+};
+
+// 모바일/PWA에서는 탭이 포커스를 만들지 않아 focusin이 안 뜨는 경우가 많음
+// → 클릭한 인터랙티브 요소도 안내 (포커스 안내 직후 중복은 스킵)
+const announceClick = (e: MouseEvent) => {
   if (!voiceOn.value || !import.meta.client) return;
-  const el = e.target as HTMLElement | null;
-  if (!el || el === document.body || el === document.documentElement) return;
-  const label =
-    el.getAttribute("aria-label") ||
-    el.getAttribute("placeholder") ||
-    (el.innerText || "").trim().replace(/\s+/g, " ").slice(0, 80) ||
-    el.getAttribute("title") ||
-    "";
-  if (label) speakText(label);
+  const el = (e.target as HTMLElement | null)?.closest?.(
+    "button, a, [role='button'], input, select, textarea, summary, [tabindex]",
+  ) as HTMLElement | null;
+  if (!el) return;
+  if (
+    lastAnnounced &&
+    lastAnnounced.el === el &&
+    Date.now() - lastAnnounced.t < 800
+  ) {
+    return;
+  }
+  announceEl(el);
 };
 
 onMounted(() => {
   document.addEventListener("focusin", announceFocus);
+  document.addEventListener("click", announceClick, true);
 });
 onUnmounted(() => {
   document.removeEventListener("focusin", announceFocus);
+  document.removeEventListener("click", announceClick, true);
 });
 </script>
