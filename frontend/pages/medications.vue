@@ -229,7 +229,7 @@
         <div
           class="bg-white rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
         >
-          <h2 class="text-2xl font-bold text-slate-900 mb-5">
+          <h2 class="text-xl font-bold text-slate-900 mb-5">
             {{ editingId ? $t("medications.edit") : $t("medications.addNew") }}
           </h2>
 

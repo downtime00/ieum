@@ -6,7 +6,7 @@
   >
     <div class="bg-white rounded-3xl p-6 w-full max-w-sm">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-slate-800">
+        <h3 class="text-lg font-bold text-slate-800">
           {{ $t("directions.title") }}
         </h3>
         <button

@@ -23,7 +23,7 @@
                 <span v-if="program.durationMin"> · 약 {{ program.durationMin }}분</span>
               </span>
             </div>
-            <h1 class="text-2xl font-bold text-white leading-snug">{{ program.title }}</h1>
+            <h1 class="text-xl font-bold text-white leading-snug">{{ program.title }}</h1>
             <p class="text-white/60 mt-1">
               주최: {{ operatorName }}
             </p>

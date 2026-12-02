@@ -465,7 +465,7 @@
               class="text-xs font-bold bg-red-500 text-white px-2.5 py-1 rounded-full"
               >{{ $t("board.noticeBadge") }}</span
             >
-            <h2 class="text-xl font-bold text-slate-900 mt-1 break-words">
+            <h2 class="text-lg font-bold text-slate-900 mt-1 break-words">
               {{ selectedPost.title }}
             </h2>
             <p class="text-sm text-slate-400 mt-1">
@@ -601,7 +601,7 @@
       @click.self="showPostForm = false"
     >
       <div class="bg-white rounded-2xl w-full max-w-xl p-6">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">
           {{ $t("board.writePost") }}
         </h2>
         <input
@@ -722,7 +722,7 @@
       @click.self="showPollForm = false"
     >
       <div class="bg-white rounded-2xl w-full max-w-xl p-6 max-h-[85vh] overflow-y-auto">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">
           {{ $t("board.pollWrite") }}
         </h2>
         <input
@@ -790,7 +790,7 @@
       @click.self="showFamilyModal = null"
     >
       <div class="bg-white rounded-2xl w-full max-w-md p-6">
-        <h2 class="text-xl font-bold text-slate-900 mb-4">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">
           {{ $t("board.familyAdd") }}
         </h2>
         <div class="flex gap-2 mb-4">
@@ -864,7 +864,7 @@
       @click.self="showInviteModal = false"
     >
       <div class="bg-white rounded-2xl w-full max-w-sm p-6 text-center">
-        <h2 class="text-xl font-bold text-slate-900 mb-1">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">
           {{ $t("board.inviteQr") }}
         </h2>
         <p class="text-sm text-slate-500 mb-4">{{ currentFamily?.name }}</p>
@@ -926,7 +926,7 @@
         class="bg-white rounded-2xl w-full max-w-lg max-h-[80vh] flex flex-col"
       >
         <div class="p-6 border-b border-slate-100">
-          <h2 class="text-xl font-bold text-slate-900">
+          <h2 class="text-lg font-bold text-slate-900">
             {{ $t("board.findGroup") }}
           </h2>
           <p class="text-sm text-slate-500 mt-1">

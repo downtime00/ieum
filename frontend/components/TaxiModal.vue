@@ -6,7 +6,7 @@
   >
     <div class="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-lg">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-2xl font-bold text-slate-800">
+        <h3 class="text-xl font-bold text-slate-800">
           {{ $t("taxi.title") }}
         </h3>
         <button

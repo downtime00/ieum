@@ -7,7 +7,7 @@
       <!-- 기관 정보 -->
       <div class="mb-6">
         <div class="flex items-center gap-2 flex-wrap mb-2">
-          <h1 class="text-2xl font-bold text-white">{{ operator.name }}</h1>
+          <h1 class="text-xl font-bold text-white">{{ operator.name }}</h1>
           <span class="bg-sky-400/30 text-sky-200 text-sm font-semibold px-3 py-1 rounded-full">
             {{ operator.orgType }}
           </span>
@@ -26,7 +26,7 @@
       </div>
 
       <!-- 프로그램 목록 -->
-      <h2 class="text-lg font-bold text-white mb-3">예정된 프로그램</h2>
+      <h2 class="text-base font-bold text-white mb-3">예정된 프로그램</h2>
       <div v-if="upcomingPrograms.length === 0" class="text-white/50 py-8 text-center">
         예정된 프로그램이 없습니다.
       </div>
@@ -93,7 +93,7 @@
 
       <!-- 후기 -->
       <div v-if="reviews.items.length > 0" class="mt-8">
-        <h2 class="text-lg font-bold text-white mb-3">
+        <h2 class="text-base font-bold text-white mb-3">
           이용자 후기
           <span class="text-sm font-normal text-white/50">(평균 ★{{ reviews.avgRating }}, {{ reviews.count }}개)</span>
         </h2>

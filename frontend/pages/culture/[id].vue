@@ -27,7 +27,7 @@
           decoding="async"
         />
         <div class="p-6 sm:p-8">
-          <h1 class="text-2xl font-bold text-white leading-snug break-words mb-3">
+          <h1 class="text-xl font-bold text-white leading-snug break-words mb-3">
             {{ item.title }}
           </h1>
           <div class="flex flex-wrap gap-2 mb-4">
