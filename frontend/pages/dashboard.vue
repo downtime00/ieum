@@ -506,7 +506,7 @@
     >
       <div class="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[80vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-2xl font-bold text-slate-800 flex items-center gap-2 leading-snug break-words min-w-0">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2 leading-snug break-words min-w-0">
             <span v-if="activeNotice.isPinned" class="text-xl shrink-0">📌</span>
             <span class="min-w-0">{{ activeNotice.title }}</span>
           </h3>
