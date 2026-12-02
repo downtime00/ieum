@@ -130,7 +130,8 @@ const announceEl = (el: HTMLElement | null) => {
   if (!voiceOn.value || !import.meta.client || !el) return;
   if (el === document.body || el === document.documentElement) return;
   const label = labelOf(el);
-  if (!label) return;
+  // 1글자(›, × 등 장식 문자)는 안내하지 않음
+  if (label.replace(/\s/g, "").length < 2) return;
   lastAnnounced = { el, t: Date.now() };
   speakText(label);
 };
@@ -140,13 +141,19 @@ const announceFocus = (e: FocusEvent) => {
 };
 
 // 모바일/PWA에서는 탭이 포커스를 만들지 않아 focusin이 안 뜨는 경우가 많음
-// → 클릭한 인터랙티브 요소도 안내 (포커스 안내 직후 중복은 스킵)
+// → 탭한 요소의 내용도 안내. 버튼/링크 외에 카드·목록 항목(li/article)과
+// 클릭 가능 표시(.cursor-pointer)가 붙은 요소까지 포함
 const announceClick = (e: MouseEvent) => {
   if (!voiceOn.value || !import.meta.client) return;
-  const el = (e.target as HTMLElement | null)?.closest?.(
-    "button, a, [role='button'], input, select, textarea, summary, [tabindex]",
+  const target = e.target as HTMLElement | null;
+  const el = target?.closest?.(
+    "button, a, [role='button'], [role='link'], input, select, textarea, summary, [tabindex], li, article, label, .cursor-pointer",
   ) as HTMLElement | null;
-  if (!el) return;
+  if (!el) {
+    // 인터랙티브 요소가 아니면 탭한 요소 자체의 텍스트라도 안내
+    if (target && target !== document.body) announceEl(target);
+    return;
+  }
   if (
     lastAnnounced &&
     lastAnnounced.el === el &&
