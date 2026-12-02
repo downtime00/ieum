@@ -296,9 +296,11 @@ h1, h2, h3 {
    패널 내부의 어두운 배경용 텍스트/장식 유틸리티를 밝은 톤으로 재매핑
    ============================================================ */
 .ieum-panel {
-  background-color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #fdfcf9 100%);
   border: 1px solid #e7e5e4;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  box-shadow:
+    0 1px 3px rgb(15 23 42 / 0.06),
+    0 12px 32px -12px rgb(15 23 42 / 0.14);
   color: #1e293b;
 }
 

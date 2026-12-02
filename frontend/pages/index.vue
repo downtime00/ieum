@@ -35,11 +35,17 @@
 
       <div class="flex-1 flex flex-col justify-center">
         <div class="text-center mb-10">
+          <img
+            src="/icons/icon-192.png"
+            :alt="$t('app.name')"
+            class="w-20 h-20 mx-auto rounded-3xl shadow-lg mb-5 ring-4 ring-white"
+          />
           <h1
             class="text-5xl font-bold tracking-tight bg-gradient-to-br from-blue-950 via-blue-800 to-indigo-700 bg-clip-text text-transparent"
           >
             {{ $t("app.name") }}
           </h1>
+          <p class="mt-3 text-lg text-slate-500">{{ $t("app.tagline") }}</p>
           <div
             class="mx-auto mt-4 h-0.5 w-16 rounded-full bg-gradient-to-r from-blue-800 to-indigo-500"
           ></div>
@@ -147,6 +153,16 @@
           {{ error }}
         </div>
         </div>
+
+        <!-- 주요 기능 소개 -->
+        <div class="flex flex-wrap justify-center gap-2 mt-8">
+          <span
+            v-for="f in features"
+            :key="f"
+            class="text-sm font-medium text-slate-600 bg-white/80 border border-slate-200 rounded-full px-4 py-2 shadow-sm"
+            >{{ f }}</span
+          >
+        </div>
       </div>
 
       <!-- 회원가입 모달 -->
@@ -240,6 +256,14 @@ const { enabled: voiceEnabled, toggle: toggleVoice } = useSpeech();
 const switchLocale = () => {
   setLocale(locale.value === "ko" ? "en" : "ko");
 };
+
+// 랜딩 하단 기능 소개 칩
+const features = computed(() => [
+  t("culture.mapTitle"),
+  t("board.title"),
+  t("medications.title"),
+  t("senior.voiceGuide"),
+]);
 
 const email = ref("");
 const password = ref("");

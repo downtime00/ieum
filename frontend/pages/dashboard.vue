@@ -3,6 +3,19 @@
     <div class="container mx-auto px-4 py-8 flex-1 flex flex-col">
       <!-- 통합 대시보드 패널 -->
       <div class="ieum-panel rounded-3xl p-4 sm:p-6 mb-6 flex-1 flex flex-col">
+      <!-- 인사말 + 날짜 -->
+      <div class="mb-4 pb-4 border-b border-slate-100">
+        <h1 class="text-2xl font-bold text-white leading-snug">
+          {{
+            mounted
+              ? userName
+                ? `${userName}${$t("dashboard.welcome")}`
+                : $t(greetingKey)
+              : ""
+          }}
+        </h1>
+        <p class="text-sm text-white/60 mt-1">{{ todayText }}</p>
+      </div>
       <!-- 날씨 타일 -->
       <div
         class="bg-white/10 rounded-xl p-4 mb-4 flex items-center justify-between gap-3"
